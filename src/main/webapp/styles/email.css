@@ -1,0 +1,63 @@
+/* Chapter 4 Survey layout - based on the Hungngu exercise */
+* { box-sizing: border-box; }
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f2f2f2;
+    color: #000;
+    margin: 0;
+    padding: 25px 30px;
+    font-size: 16px;
+}
+
+main { width: 620px; max-width: 100%; }
+main > img { display: block; width: 80px; height: auto; margin-bottom: 18px; }
+header { margin-bottom: 18px; }
+h1 { color: #0b7f86; font-size: 28px; margin: 0 0 12px; }
+h2 { color: #0b7f86; font-size: 22px; margin: 0 0 12px; }
+p { margin: 0 0 18px; line-height: 1.35; max-width: 470px; }
+section { margin-bottom: 22px; }
+
+.form-row, .contact-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+.form-row label { width: 145px; flex-shrink: 0; font-weight: bold; }
+.form-row input[type="text"], .form-row input[type="email"], .form-row input[type="date"] {
+    width: 230px;
+    height: 28px;
+    padding: 4px 6px;
+    border: 1px solid #888;
+    font-size: 15px;
+    background: white;
+}
+.radio-group { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 4px; }
+.radio-group label { display: inline-flex; align-items: center; gap: 4px; font-weight: normal; }
+.checkbox-row { margin-bottom: 8px; }
+.checkbox-row label { display: inline-flex; align-items: flex-start; gap: 6px; font-weight: normal; }
+.contact-row { gap: 6px; margin-top: 12px; }
+.contact-row label { white-space: nowrap; font-weight: normal; }
+select { width: 155px; height: 30px; border: 1px solid #888; font-size: 15px; background: white; }
+input[type="submit"] {
+    margin-top: 10px;
+    padding: 5px 14px;
+    font-size: 15px;
+    border: 1px solid #777;
+    background: #f5f5f5;
+    cursor: pointer;
+}
+input[type="submit"]:hover { background: #e6e6e6; }
+
+/* The result page uses a simple definition list instead of a decorated card. */
+.card { display: grid; grid-template-columns: 145px 1fr; gap: 10px; margin: 16px 0; }
+.card dt { font-weight: bold; }
+.card dd { margin: 0; overflow-wrap: anywhere; }
+.note { color: #555; }
+@media (max-width: 560px) {
+    body { padding: 16px; }
+    .form-row { display: block; }
+    .form-row label { display: block; margin-bottom: 4px; }
+    .form-row input[type="text"], .form-row input[type="email"], .form-row input[type="date"] { max-width: 100%; }
+    .card { grid-template-columns: 1fr; gap: 3px; }
+}
